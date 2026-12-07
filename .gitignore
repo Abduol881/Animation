@@ -1,0 +1,6 @@
+cat > .gitignore <<'EOF'
+node_modules/
+.browser/
+*.mp4
+__pycache__/
+EOFricksclips-short-style/my-channel/

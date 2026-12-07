@@ -1,0 +1,8 @@
+[hook] The locksmith got so good at his job that people stopped wanting to pay him.
+[early_days] You see, when he started out, opening one lock took him half an hour. He’d sweat, drop his tools, snap a pin or two, and the customer would hand him a tip and a cup of coffee.
+[flip] But after 10 years, he can open any door in 10 seconds flat. So, a soaking wet man on his porch watches the door swing open and stares at the bill. 50 bucks? For 10 seconds? Next house, same thing.
+[escalation] Then the complaints start piling up. One grandma tells him her cat could have done that. Online, someone calls him a thief with a paperclip.
+[contrast] Meanwhile, his clumsy apprentice, who still takes half an hour, gets cookies.
+[truth] Wait, why would anyone pay less for a better job? You see, people don’t pay for the result. They pay for the effort they can see. 10 seconds looks like nothing happened. Half an hour looks like hard work.
+[proof] So, the next night, in the pouring rain, he kneels at the lock, groans and sweats for 20 minutes. The owner holds an umbrella over him, then pays double, plus a tip.
+[payoff] He had it open in the first 10 seconds.

@@ -1,0 +1,60 @@
+{
+ "source": "locksmith reference script",
+ "duration_s": 58.0,
+ "words": 209,
+ "wps": 3.6,
+ "beats": {
+  "hook": {
+   "words": 15,
+   "seconds": 4,
+   "word_share": 0.072,
+   "time_share": 0.069
+  },
+  "early_days": {
+   "words": 37,
+   "seconds": 9,
+   "word_share": 0.177,
+   "time_share": 0.155
+  },
+  "flip": {
+   "words": 40,
+   "seconds": 12,
+   "word_share": 0.191,
+   "time_share": 0.207
+  },
+  "escalation": {
+   "words": 25,
+   "seconds": 6,
+   "word_share": 0.12,
+   "time_share": 0.103
+  },
+  "contrast": {
+   "words": 12,
+   "seconds": 4,
+   "word_share": 0.057,
+   "time_share": 0.069
+  },
+  "truth": {
+   "words": 39,
+   "seconds": 11,
+   "word_share": 0.187,
+   "time_share": 0.19
+  },
+  "proof": {
+   "words": 32,
+   "seconds": 9,
+   "word_share": 0.153,
+   "time_share": 0.155
+  },
+  "payoff": {
+   "words": 9,
+   "seconds": 3.0,
+   "word_share": 0.043,
+   "time_share": 0.052
+  }
+ },
+ "sentences": 20,
+ "sentence_mean": 10.4,
+ "sentence_max": 23,
+ "numbers": 11
+}

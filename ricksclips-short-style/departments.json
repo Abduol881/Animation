@@ -1,0 +1,195 @@
+{
+  "studio": "ricksclips-short-style",
+  "version": "2.0.0",
+  "pipeline": [
+    "script",
+    "assets",
+    "animation",
+    "render"
+  ],
+  "departments": {
+    "script": {
+      "dir": "departments/1-script",
+      "version": "1.0.1",
+      "mission": "Turn a topic into an approved 8-beat script that is filmable on mute.",
+      "reads": [],
+      "writes": [
+        "script_beats.txt",
+        "brief.json"
+      ],
+      "gate": "python3 departments/1-script/tools/check_script.py {project}/script_beats.txt",
+      "owns": [
+        "references/script-engine.md",
+        "references/locksmith_beats.txt",
+        "references/script-model.json",
+        "tools/check_script.py"
+      ],
+      "symptoms": [
+        "script",
+        "hook",
+        "boring",
+        "story",
+        "beat",
+        "words",
+        "too long",
+        "too short",
+        "truth",
+        "payoff",
+        "joke",
+        "idea",
+        "topic",
+        "dialogue",
+        "voiceover text",
+        "narration"
+      ]
+    },
+    "assets": {
+      "dir": "departments/2-assets",
+      "version": "1.0.0",
+      "mission": "Make and accept every picture and sound: Flow images, ElevenLabs voice, music, puppet rig, word timings.",
+      "reads": [
+        "brief.json"
+      ],
+      "writes": [
+        "assets.json",
+        "puppets/",
+        "textures/",
+        "props/",
+        "bg/",
+        "audio/"
+      ],
+      "gate": "python3 departments/2-assets/tools/check_assets.py {project} && python3 departments/2-assets/tools/fit_voice.py {project}",
+      "owns": [
+        "references/prompts.md",
+        "references/elevenlabs.md",
+        "tools/pack.py",
+        "tools/check_assets.py",
+        "tools/fit_voice.py",
+        "tools/puppet.py"
+      ],
+      "symptoms": [
+        "character",
+        "face",
+        "emotion",
+        "texture",
+        "background",
+        "backdrop",
+        "prop",
+        "flow",
+        "image",
+        "style drift",
+        "wrong costume",
+        "garbled",
+        "voice",
+        "eleven",
+        "music",
+        "audio",
+        "rig",
+        "limb",
+        "puppet",
+        "slice",
+        "cut-out",
+        "cutout",
+        "head too small",
+        "rejected",
+        "tiling",
+        "sync",
+        "words.json",
+        "timing"
+      ]
+    },
+    "animation": {
+      "dir": "departments/3-animation",
+      "version": "1.0.0",
+      "mission": "Direct the scene: shots, camera, acting, light, layout. Output is short.json.",
+      "reads": [
+        "script_beats.txt",
+        "assets.json",
+        "audio/words.json"
+      ],
+      "writes": [
+        "short.json"
+      ],
+      "gate": "node departments/4-render/stage/render.mjs {project}/short.json {project}/out.mp4 --stills",
+      "owns": [
+        "references/formats.md",
+        "references/style-rules.md",
+        "references/rules.json",
+        "references/direction.md",
+        "tools/shortkit.py"
+      ],
+      "symptoms": [
+        "camera",
+        "shot",
+        "zoom",
+        "pan",
+        "yaw",
+        "motion",
+        "action",
+        "walk",
+        "pose",
+        "acting",
+        "light",
+        "dark",
+        "bright",
+        "mood",
+        "shadow",
+        "floating",
+        "flat",
+        "pale",
+        "inside",
+        "hidden",
+        "off screen",
+        "composition",
+        "caption",
+        "layout",
+        "cut",
+        "transition",
+        "short.json",
+        "frame"
+      ]
+    },
+    "render": {
+      "dir": "departments/4-render",
+      "version": "1.0.0",
+      "mission": "Run the stage, render the MP4, verify it and deliver it.",
+      "reads": [
+        "short.json",
+        "audio/"
+      ],
+      "writes": [
+        "out.mp4"
+      ],
+      "gate": "ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact {project}/out.mp4 && python3 departments/3-animation/tools/shortkit.py check {project}/out.mp4",
+      "owns": [
+        "stage/stage.js",
+        "stage/index.html",
+        "stage/render.mjs",
+        "stage/package.json",
+        "tools/render_long.sh"
+      ],
+      "symptoms": [
+        "browser",
+        "chromium",
+        "webgl",
+        "blank",
+        "timeout",
+        "300",
+        "slow",
+        "render",
+        "mp4",
+        "ffmpeg",
+        "chunk",
+        "fade",
+        "upscale",
+        "resolution",
+        "npm",
+        "playwright",
+        "crash",
+        "no audio",
+        "out of sync",
+        "encode"
+      ]
+    }
+  }
+}
